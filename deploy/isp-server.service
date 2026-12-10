@@ -1,0 +1,23 @@
+[Unit]
+Description=ARAM-TEK ISP Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=isp
+Group=isp
+WorkingDirectory=/opt/isp/server
+Environment=NODE_ENV=production
+Environment=DB_PATH=/opt/isp/data/server.db
+Environment=LICENCE_KEY_PATH=/opt/isp/data/licence-signing.pem
+EnvironmentFile=/etc/isp/server.env
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+ProtectSystem=strict
+ReadWritePaths=/opt/isp/data
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

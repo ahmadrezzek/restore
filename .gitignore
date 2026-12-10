@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+app/build/
+.DS_Store
+*.apk
+
+# Server runtime data: databases and signing keys must never be committed
+server/data/
+*.pem
+*.db
+*.db-wal
+*.db-shm

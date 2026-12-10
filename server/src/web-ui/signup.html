@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>إنشاء حساب — ARAM-TEK</title>
+<link rel="stylesheet" href="/web/site.css">
+</head>
+<body>
+<main style="max-width:460px">
+  <header class="top"><a class="brand" href="/">ARAM-TEK</a></header>
+  <section class="card" id="formCard">
+    <h1>إنشاء حساب جديد</h1>
+    <p class="muted">أنشئ حسابك وأدخل بياناتك. يصبح الحساب فعّالاً بعد أن نتأكد من هويتك ونفعّله.</p>
+    <form id="form" class="grid" style="grid-template-columns:1fr">
+      <label>الاسم الثلاثي<input name="full_name" required maxlength="80" autocomplete="name"></label>
+      <label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label>
+      <label>رقم الجوال مع رمز الدولة <span class="muted">(مثال: 963933000000)</span>
+        <input name="phone" inputmode="numeric" required pattern="[1-9][0-9]{7,14}" placeholder="963933000000"></label>
+      <label>اسم الشبكة<input name="network_name" required maxlength="80"></label>
+      <label>كلمة المرور <span class="muted">(8 أحرف على الأقل)</span>
+        <input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+      <button class="btn" type="submit">إنشاء الحساب</button>
+      <p id="msg" class="bad" role="alert"></p>
+    </form>
+  </section>
+  <section class="card hidden" id="doneCard" data-wa="{{WA_NUMBER}}">
+    <h2>تم إنشاء الحساب</h2>
+    <p>الحساب بانتظار التفعيل. أرسل طلب التفعيل لنا عبر واتساب ليصبح فعّالاً.</p>
+    <p><a class="btn" id="waLink" href="#" rel="noopener">إرسال طلب التفعيل عبر واتساب</a></p>
+    <p class="muted">بعد التفعيل يمكنك تسجيل الدخول من <a href="/login">هنا</a>.</p>
+  </section>
+</main>
+<script src="/web/signup.js"></script>
+</body>
+</html>

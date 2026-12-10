@@ -1,0 +1,11 @@
+# TLS termination for the ISP server. Caddy gets and renews the certificate itself.
+# Requires: DNS A record aramtek.tech -> 149.50.231.168, and CCR NAT 443 -> this VM.
+aramtek.tech {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+}

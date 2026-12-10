@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الشبكة — ARAM-TEK</title>
+<link rel="stylesheet" href="/web/site.css">
+</head>
+<body>
+<div class="dashboard-shell">
+<nav class="dashboard-nav" aria-label="أقسام لوحة الشبكة">
+  <span class="brand">ARAM-TEK</span>
+  <a href="#overview">نظرة عامة</a>
+  <a href="#routerList">الشبكة</a>
+  <a href="#accountInfo">الحساب والترخيص</a>
+  <a href="#activityCard">النشاط</a>
+</nav>
+<main id="overview">
+  <header class="top">
+    <h1 id="title">شبكتي</h1>
+    <button class="btn ghost" id="logout" type="button">خروج</button>
+  </header>
+  <p id="err" class="bad" role="alert"></p>
+
+  <div id="networkSummary" class="network-summary"></div>
+  <section id="live" class="card hidden"></section>
+
+  <div class="grid" id="accountInfo">
+    <section class="card">
+      <h2>حسابي</h2>
+      <div id="account"></div>
+    </section>
+    <section class="card">
+      <h2>التراخيص</h2>
+      <div id="licences"></div>
+    </section>
+  </div>
+
+  <section class="card" id="routerList">
+    <h2>الراوترات</h2>
+    <form id="addRouter">
+      <label for="routerName">اسم الراوتر</label>
+      <input id="routerName" type="text" maxlength="60" required>
+      <label for="routerSerial">الرقم التسلسلي</label>
+      <input id="routerSerial" type="text" dir="ltr" required>
+      <button type="submit" class="btn">إضافة راوتر</button>
+    </form>
+    <p id="routerStatus" role="status"></p>
+    <section id="routerSetup" hidden>
+      <h3 id="routerSetupTitle"></h3>
+      <p>افتح الطرفية في WinBox والصق السكربت لإعداد الراوتر المحدد. إصدار سكربت جديد يلغي رمز التسجيل السابق.</p>
+      <label for="routerScript">سكربت التسجيل</label>
+      <textarea id="routerScript" dir="ltr" rows="10" readonly></textarea>
+      <button id="closeRouterSetup" type="button" class="btn">إغلاق</button>
+    </section>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الحالة</th><th>الاسم</th><th>السيريال</th><th>آخر ظهور (UTC)</th><th>زمن الاستجابة</th><th>الحالة الصحية</th><th>الإعداد</th></tr></thead>
+        <tbody id="routers"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="hotspotPanel" hidden>
+    <h2 id="hotspotTitle">صفحات الهوتسبوت</h2>
+    <form id="hotspotDesign">
+      <label for="hotspotTheme">القالب</label>
+      <select id="hotspotTheme">
+        <option value="ocean">أزرق</option>
+        <option value="emerald">زمردي</option>
+        <option value="sand">رملي</option>
+      </select>
+      <label for="hotspotName">اسم الشبكة</label>
+      <input id="hotspotName" maxlength="80" required>
+      <label for="hotspotPhone">رقم الدعم</label>
+      <input id="hotspotPhone" type="tel" maxlength="40">
+      <label for="hotspotWelcome">رسالة الترحيب</label>
+      <input id="hotspotWelcome" maxlength="240">
+      <label for="hotspotPoints">نقاط البيع</label>
+      <textarea id="hotspotPoints" maxlength="400" rows="3"></textarea>
+      <button type="submit" class="btn">نشر القالب</button>
+    </form>
+    <section id="hotspotDesignPreview" aria-label="معاينة قالب صفحة الدخول" class="hotspot-preview ocean">
+      <h3 id="hotspotPreviewName"></h3>
+      <p id="hotspotPreviewWelcome"></p>
+      <input placeholder="اسم المستخدم" aria-label="معاينة اسم المستخدم" disabled>
+      <input placeholder="كلمة المرور" aria-label="معاينة كلمة المرور" disabled>
+      <button type="button" disabled>دخول</button>
+      <p id="hotspotPreviewPhone"></p>
+      <p id="hotspotPreviewPoints"></p>
+    </section>
+    <details>
+      <summary>رفع ملفات جاهزة</summary>
+    <form id="hotspotPublish">
+      <label for="hotspotLogin">صفحة الدخول (login.html)</label>
+      <input id="hotspotLogin" type="file" accept=".html,.htm" required>
+      <label for="hotspotStatusPage">صفحة الحالة (status.html)</label>
+      <input id="hotspotStatusPage" type="file" accept=".html,.htm" required>
+      <label for="hotspotLogout">صفحة الخروج (logout.html)</label>
+      <input id="hotspotLogout" type="file" accept=".html,.htm" required>
+      <button type="submit" class="btn">نشر الصفحات</button>
+    </form>
+    </details>
+    <form id="hotspotRestore">
+      <label for="hotspotBackup">معرّف النسخة الاحتياطية</label>
+      <input id="hotspotBackup" dir="ltr" required maxlength="36">
+      <button type="submit" class="btn">استعادة النسخة</button>
+    </form>
+    <p id="hotspotResult" role="status"></p>
+  </section>
+
+  <section class="card" id="sectorPanel" hidden>
+    <h2 id="sectorTitle">السكترات</h2>
+    <p id="sectorStatus" role="status"></p>
+    <ul id="sectorList"></ul>
+  </section>
+
+  <section class="card" id="subscriberPanel" hidden>
+    <h2 id="subscriberTitle">مشتركو PPPoE</h2>
+    <button type="button" class="btn" id="loadSubscribers">تحميل المشتركين</button>
+    <details>
+      <summary>إعداد اتصال RouterOS HTTPS</summary>
+      <form id="subscriberConnection">
+        <label for="apiUser">مستخدم RouterOS</label>
+        <input id="apiUser" required maxlength="64" autocomplete="off">
+        <label for="apiPassword">كلمة المرور</label>
+        <input id="apiPassword" type="password" required maxlength="256" autocomplete="new-password">
+        <label for="apiPort">منفذ HTTPS</label>
+        <input id="apiPort" type="number" required min="1" max="65535" value="8443">
+        <label for="apiFingerprint">بصمة SHA-256 لشهادة الراوتر</label>
+        <input id="apiFingerprint" dir="ltr" required maxlength="95">
+        <button type="submit" class="btn">حفظ الاتصال</button>
+      </form>
+    </details>
+    <label for="paymentMonth">شهر الدفعة</label>
+    <input id="paymentMonth" type="month" required>
+    <p id="subscriberStatus" role="status"></p>
+    <div class="table-wrap">
+      <table><thead><tr><th>اسم المستخدم</th><th>الاسم</th><th>الباقة</th><th>الحالة</th><th>الدفعة</th><th>الإجراء</th></tr></thead>
+      <tbody id="subscriberRows"></tbody></table>
+    </div>
+  </section>
+
+  <section class="card" id="activityCard">
+    <h2>سجل النشاط</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الوقت (UTC)</th><th>الإجراء</th><th>التفاصيل</th></tr></thead>
+        <tbody id="activity"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="appCard">
+    <h2>التطبيق</h2>
+    <div id="appLink"></div>
+  </section>
+</main>
+</div>
+<script src="/web/dashboard.js"></script>
+</body>
+</html>

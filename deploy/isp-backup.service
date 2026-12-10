@@ -1,0 +1,18 @@
+[Unit]
+Description=ARAM-TEK encrypted database backup
+After=isp-server.service
+
+[Service]
+Type=oneshot
+User=isp
+Group=isp
+EnvironmentFile=/etc/isp/server.env
+WorkingDirectory=/opt/isp/server
+ExecStart=/usr/bin/node src/backup.js backup /opt/isp/backups
+Environment=BACKUP_KEEP=14
+# Read-only except for the backup folder and the database it reads.
+ProtectSystem=strict
+ReadWritePaths=/opt/isp/backups
+ReadOnlyPaths=/opt/isp/data
+PrivateTmp=true
+NoNewPrivileges=true

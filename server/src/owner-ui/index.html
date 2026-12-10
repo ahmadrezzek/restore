@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ARAM-TEK — لوحة المالك</title>
+<style>
+  :root { --bg:#f5f6f8; --fg:#1b1f24; --muted:#5d6670; --card:#ffffff; --line:#dde1e6; --accent:#4f46e5; --bad:#b42318; --ok:#067647; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1216; --fg:#e7eaee; --muted:#9aa4af; --card:#171c22; --line:#2a3139; --accent:#8b86ff; --bad:#f97066; --ok:#47cd89; } }
+  :root[data-theme="dark"] { --bg:#0f1216; --fg:#e7eaee; --muted:#9aa4af; --card:#171c22; --line:#2a3139; --accent:#8b86ff; --bad:#f97066; --ok:#47cd89; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 system-ui, "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
+  h1 { font-size: 20px; margin: 8px 0 16px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .bad { color: var(--bad); }
+  .ok { color: var(--ok); }
+  input { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; flex: 1 1 160px; }
+  button { font: inherit; color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  button:disabled { opacity: .5; cursor: default; }
+  nav { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  nav button.ghost[aria-current="page"] { background: var(--accent); color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: start; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table-wrap { overflow-x: auto; }
+  .lic { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+  .hidden { display: none !important; }
+  #msg { min-height: 1.6em; }
+  .login { max-width: 380px; margin: 40px auto; }
+  form.stack { display: grid; gap: 8px; }
+  code { direction: ltr; unicode-bidi: isolate; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="login" class="card login hidden">
+    <h1>لوحة المالك</h1>
+    <form id="loginForm" class="stack" autocomplete="off">
+      <input name="email" type="email" placeholder="البريد" required autocomplete="username">
+      <input name="password" type="password" placeholder="كلمة المرور" required autocomplete="current-password">
+      <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="رمز المصادقة (6 أرقام)" required autocomplete="one-time-code">
+      <button type="submit">دخول</button>
+      <div id="loginMsg" class="bad" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="row" style="justify-content:space-between">
+      <h1 id="who"></h1>
+      <button class="ghost" id="logout">خروج</button>
+    </div>
+    <nav>
+      <button class="ghost" data-tab="accounts" aria-current="page">الحسابات</button>
+      <button class="ghost" data-tab="routers">الراوترات</button>
+      <button class="ghost" data-tab="audit">سجل التدقيق</button>
+    </nav>
+    <div id="msg" role="status"></div>
+
+    <section id="tab-accounts">
+      <div class="card">
+        <h2>حساب جديد</h2>
+        <form id="newAccount" class="stack">
+          <div class="row">
+            <input name="full_name" placeholder="الاسم الثلاثي" required>
+            <input name="email" type="email" placeholder="البريد" required>
+          </div>
+          <div class="row">
+            <input name="phone" placeholder="الجوال مع رمز الدولة، مثل 963933000000" required>
+            <input name="network_name" placeholder="اسم الشبكة" required>
+          </div>
+          <div class="row">
+            <input name="password" type="password" placeholder="كلمة مرور مبدئية (8 أحرف على الأقل)" required autocomplete="new-password">
+            <button type="submit">إنشاء الحساب</button>
+          </div>
+        </form>
+      </div>
+      <div id="accounts"></div>
+    </section>
+
+    <section id="tab-routers" class="hidden">
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>الحالة</th><th>السيريال</th><th>الشبكة</th><th>النفق</th><th>آخر اتصال (UTC)</th><th>زمن الاستجابة</th><th>الحالة الصحية</th><th></th></tr></thead>
+          <tbody id="routerRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-audit" class="hidden">
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>الوقت (UTC)</th><th>من</th><th>الإجراء</th><th>التفاصيل</th></tr></thead>
+          <tbody id="auditRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+<script src="/owner/app.js"></script>
+</body>
+</html>
